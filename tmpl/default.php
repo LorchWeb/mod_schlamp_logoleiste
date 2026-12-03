@@ -32,7 +32,7 @@ $label = trim((string) $params->get('label', '')) ?: Text::_('MOD_SCHLAMP_LOGOLE
                         <?php if ($logo['url'] !== '') : ?>
                             <a class="schlamp-logos__link" href="<?= $escape($logo['url']) ?>"<?= $newWindow ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
                         <?php endif; ?>
-                        <img src="<?= $escape($logo['src']) ?>" alt="<?= $escape($logo['alt']) ?>" decoding="async" draggable="false">
+                        <img src="<?= $escape($logo['src']) ?>" alt="<?= $escape($logo['alt']) ?>" title="<?= $escape($logo['alt']) ?>" decoding="async" draggable="false">
                         <?php if ($logo['url'] !== '') : ?>
                                 <?php if ($newWindow) : ?><span class="schlamp-logos__sr-only"><?= $escape(Text::_('MOD_SCHLAMP_LOGOLEISTE_NEW_WINDOW')) ?></span><?php endif; ?>
                             </a>
@@ -43,7 +43,3 @@ $label = trim((string) $params->get('label', '')) ?: Text::_('MOD_SCHLAMP_LOGOLE
         </div>
     </div>
 </section>
-<div class="schlamp-logos__credit">
-    <?= $escape(Text::_('MOD_SCHLAMP_LOGOLEISTE_CREDIT')) ?>
-    <a href="https://alpenrand-digital.de" target="_blank" rel="noopener noreferrer"><?= $escape(Text::_('MOD_SCHLAMP_LOGOLEISTE_CREDIT_NAME')) ?></a>
-</div>

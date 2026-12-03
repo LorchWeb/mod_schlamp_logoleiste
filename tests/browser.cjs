@@ -15,10 +15,9 @@ const assert = require('node:assert/strict');
         page.on('pageerror', (error) => errors.push(error.message));
         await page.goto(url);
         await page.locator('.is-running').first().waitFor();
-        const credit = page.locator('.schlamp-logos__credit a').first();
-        check(await credit.getAttribute('href') === 'https://alpenrand-digital.de', 'Alpenrand Digital credit target');
-        check((await credit.innerText()).trim() === 'Alpenrand Digital', 'Alpenrand Digital credit label');
         const root = page.locator('.schlamp-logos').first();
+        check(await root.locator('.schlamp-logos__group img').nth(1).getAttribute('title') === 'Haus & Grund', 'Configured label is shown as hover tooltip');
+        check(await page.locator('.schlamp-logos__credit').count() === 0, 'No visible Alpenrand credit');
         const track = root.locator('.schlamp-logos__track');
         const state = () => root.evaluate((element) => {
             const viewport = element.querySelector('.schlamp-logos__viewport');

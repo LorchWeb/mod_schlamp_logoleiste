@@ -16,8 +16,8 @@ final class Dispatcher extends AbstractModuleDispatcher
 
         if ($data['logos'] !== []) {
             $this->getApplication()->getDocument()->getWebAssetManager()
-                ->registerAndUseStyle('mod_schlamp_logoleiste', 'mod_schlamp_logoleiste/logoleiste.css', ['version' => '1.1.0'])
-                ->registerAndUseScript('mod_schlamp_logoleiste', 'mod_schlamp_logoleiste/logoleiste.js', ['version' => '1.1.0'], ['defer' => true]);
+                ->registerAndUseStyle('mod_schlamp_logoleiste', 'mod_schlamp_logoleiste/logoleiste.css', ['version' => '1.1.2'])
+                ->registerAndUseScript('mod_schlamp_logoleiste', 'mod_schlamp_logoleiste/logoleiste.js', ['version' => '1.1.2'], ['defer' => true]);
         }
 
         return $data;

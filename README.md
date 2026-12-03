@@ -4,7 +4,7 @@ Ein einfaches Joomla-5-Modul für eine kontinuierlich nach links laufende Logole
 
 ## Installation
 
-Die fertige `Mod-Logo-Leiste-1.1.1.zip` unter [Releases](https://github.com/LorchWeb/mod_schlamp_logoleiste/releases) herunterladen und in Joomla installieren. Die automatisch von GitHub angebotene Quellcode-ZIP ist nicht das Installationspaket.
+Die fertige `Mod-Logo-Leiste-1.1.2.zip` unter [Releases](https://github.com/LorchWeb/mod_schlamp_logoleiste/releases) herunterladen und in Joomla installieren. Die automatisch von GitHub angebotene Quellcode-ZIP ist nicht das Installationspaket.
 
 1. Bilder im Medienmanager nach `images/logoleiste` hochladen.
 2. Site-Modul **Mod-Logo-Leiste** veröffentlichen, Templateposition und Menüzuweisung festlegen.
@@ -37,7 +37,7 @@ Im Modul eine Zeile pro Bild:
 03-logo.webp | | Alternativtext ohne Link
 ```
 
-Dateiname muss exakt passen. Die dritte Spalte ist der Alternativtext für Screenreader und fehlende Bilder, kein Tooltip. Ohne passende Zeile bleibt das Bild unverlinkt. Erlaubt sind HTTP/HTTPS und interne Pfade ab Domainwurzel. Kommentarzeilen beginnen mit `#`.
+Dateiname muss exakt passen. Die dritte Spalte wird als Alternativtext und als Tooltip beim Mouse-over verwendet. Ohne passende Zeile bleibt das Bild unverlinkt und erhält einen automatisch abgeleiteten Alternativtext. Erlaubt sind HTTP/HTTPS und interne Pfade ab Domainwurzel. Kommentarzeilen beginnen mit `#`.
 
 ## Entwicklung und Prüfung
 
@@ -54,12 +54,14 @@ Unter Windows einen passenden temporären Ordner statt `/tmp/logoleiste-preview`
 Das Installationspaket enthält ausschließlich Manifest, `services`, `src`, `tmpl`, `language` und `media`. Nach dem Commit lässt es sich aus dem Repository erstellen:
 
 ```sh
-git archive --format=zip --output=Mod-Logo-Leiste-1.1.1.zip HEAD mod_schlamp_logoleiste.xml services src tmpl language media
+git archive --format=zip --output=Mod-Logo-Leiste-1.1.2.zip HEAD mod_schlamp_logoleiste.xml services src tmpl language media
 ```
 
-Version 1.1.1 ergänzt die neutrale Bezeichnung und einen unaufdringlichen Link „Ein Projekt von Alpenrand Digital“ unter der Leiste. Die Darstellung im jeweiligen Joomla-Template muss zusätzlich geprüft werden.
+Version 1.1.2 blendet den Alpenrand-Hinweis in der sichtbaren Leiste aus; die Referenz bleibt in der Backend-Beschreibung. Die hinterlegte Logo-Bezeichnung erscheint nun auch beim Mouse-over als Tooltip.
 
 ## Versionen
+
+- **1.1.2**: Alpenrand-Hinweis nur noch in der Backend-Beschreibung; hinterlegte Logo-Bezeichnung als Mouse-over-Tooltip.
 
 - **1.1.1**: neutraler Anzeigename „Mod-Logo-Leiste“, Alpenrand-Digital-Referenz im Modul und in der Urheberangabe, versionsübergreifend installierbares Update.
 - **1.1.0**: feste Logobreite, exakte Bildfläche ohne inneren 4-px-Abstand, transparenter/optionaler Hintergrund, Pauseknopf entfernt, lückenlose Wiederholung kurzer Bildfolgen.
